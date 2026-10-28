@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mass Bunk Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+
+    <div class="card">
+        <h1>🎓 MASS BUNK</h1>
+        <p class="subtitle">Student Registration Portal</p>
+
+        <form id="bunkForm">
+            <label for="name">Student Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your full name" required>
+
+            <label for="prn">PRN Number</label>
+            <input type="text" id="prn" name="prn"
+                   placeholder="Enter your PRN number" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter your 10-digit phone number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <button type="submit">Register Now</button>
+        </form>
+
+        <p id="message"></p>
+
+        <p class="notice">
+            Please enter your correct student details.
+        </p>
+
+        <div class="contact">
+            <p>Have any queries?</p>
+            <p>Contact us on
+                <a href="tel:9158418622">9158418622</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("bunkForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            document.getElementById("message").textContent =
+                "Registration form completed!";
+        });
+    </script>
+
+</body>
+</html>
