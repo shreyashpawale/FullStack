@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My CSS3 Web Page</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #101010;
+    color: white;
+}
+
+header {
+    background: #b7ff00;
+    color: black;
+    text-align: center;
+    padding: 25px;
+}
+
+nav {
+    background: #222;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: #ffee00;
+    text-decoration: none;
+    margin: 15px;
+}
+
+nav a:hover { color: white; }
+
+main {
+    width: 85%;
+    margin: 30px auto;
+}
+
+.box {
+    background: #252525;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #b7ff00;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #b7ff0030;
+    transition: 0.3s;
+}
+
+.box:hover { transform: translateY(-5px); }
+
+h2 { color: #b7ff00; }
+
+p { line-height: 1.6; color: #ddd; }
+
+.btn {
+    background: #ffee00;
+    color: black;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover { background: #b7ff00; }
+
+li { padding: 6px; }
+
+footer {
+    background: #222;
+    color: #b7ff00;
+    text-align: center;
+    padding: 18px;
+}
+
+@media(max-width:600px) {
+    main { width: 92%; }
+    nav a { margin: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My CSS3 Web Page</h1>
+    <p>Creative Web Design Using CSS3</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+</nav>
+
+<main>
+    <div class="box">
+        <h2>Welcome</h2>
+        <p>CSS3 makes websites attractive using colors, fonts, shadows, borders and animations.</p>
+        <button class="btn">Learn More</button>
+    </div>
+
+    <div class="box">
+        <h2>CSS3 Features</h2>
+        <ul>
+            <li>Colors and Backgrounds</li>
+            <li>Fonts and Text Effects</li>
+            <li>Borders and Rounded Corners</li>
+            <li>Box Shadows</li>
+            <li>Hover Effects</li>
+            <li>Responsive Design</li>
+        </ul>
+    </div>
+</main>
+
+<footer>
+    © 2026 My CSS3 Website | All Rights Reserved
+</footer>
+
+</body>
+</html>
