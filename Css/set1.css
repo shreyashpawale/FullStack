@@ -1,0 +1,32 @@
+#box
+{background-color:blue;
+    /* color:white; */
+}
+h1,h3
+{
+    color:green;
+    text-decoration:rgb(200, 15, 15) underline;
+}
+h2,h4
+{
+    color:blue;
+    text-decoration:rgb(0, 0, 255)dotted underline;
+    
+}
+
+button
+{
+    background-color:rgb(163, 190, 26);
+    color:rgb(104, 34, 7);
+    text-align:center;
+    right:10px;
+    left:10px;
+    bottom:10px;
+    text-transform:uppercase;
+}
+
+p {
+    color:rgb(0, 0, 0);
+    text-align:capitalize;
+    font-size:20px;
+}

@@ -1,0 +1,18 @@
+*{color: blue   ;
+}
+
+
+button{
+    background-color: red;
+    color: white;
+   
+}
+  #headingone{
+    color: green;}
+
+    #headingtwo{
+        color: yellow;
+    }
+   .myclass{
+        color: rgb(128, 0, 0);
+    }       

@@ -1,0 +1,54 @@
+/* div{
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+    background-color: red;}
+
+    #box1{
+        background-image: url("china.jpg");
+        background-size: cover;
+    }  */
+     /* div{
+        width: 100px;
+        height: 100px;
+        margin: 10px;
+        background-image: url("meow.jpg");
+        background-size: cover;
+    position: fixed;
+right: 10px;
+} */
+div{
+    width: 200px;
+    height: 400px;
+    margin: 10px;
+border: 2px solid black;
+}
+#container  {
+    width: 600px;  ;
+    height: 300px;
+    
+    display: flex;
+    margin: 10px;
+    flex-direction: center;
+    justify-content: space-between;
+    
+}
+
+
+
+
+#box1
+{background-color: red;
+    
+}
+
+#box2{background-color: blue;
+    
+}
+#box3{background-color: green;
+    
+}
+
+#box4{background-color: yellow;
+    
+}
