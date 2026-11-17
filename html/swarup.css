@@ -1,0 +1,140 @@
+
+/* Body Styling */
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    margin: 0;
+    padding: 35px;
+    line-height: 1.6;
+}
+
+/* Main Content */
+body > * {
+    max-width: 950px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Header */
+header {
+    overflow: auto;
+}
+
+header h1 {
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-size: 40px;
+    text-align: center;
+    padding-top: 70px;
+}
+
+/* Profile Image */
+img {
+    float: right;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px #0003;
+    margin-left: 20px;
+}
+
+/* Paragraphs and Lists */
+p, ul, ol, table {
+    font-size: 16px;
+}
+
+/* Headings */
+h2 {
+    color: #70aaff;
+    border-left: 5px solid #4285f4;
+    padding-left: 12px;
+}
+
+h3 {
+    color: #70aaff;
+}
+
+.name {
+    font-size: 30px;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    color: #333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #174ea6;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background: #eef3fa;
+}
+
+/* Lists */
+ul, ol {
+    background: white;
+    color: #333;
+    padding: 15px 15px 15px 40px;
+    border-radius: 10px;
+}
+
+/* Links */
+a {
+    color: #70aaff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #ff6600;
+    text-decoration: underline;
+}
+
+/* Horizontal Line */
+hr {
+    border: 0;
+    height: 2px;
+    background: #b8c9df;
+    margin: 30px auto;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+}
+
+/* Mobile Screen */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    img {
+        width: 150px;
+        height: 180px;
+    }
+
+    header h1 {
+        font-size: 28px;
+        padding-top: 40px;
+    }
+
+    .name {
+        font-size: 23px;
+    }
+}
+
