@@ -1,0 +1,124 @@
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Basic Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0b0b18;
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #eeeeff;
+    padding: 30px 8%;
+    line-height: 1.7;
+}
+
+/* Main Heading */
+center h1 {
+    color: #a78bfa;
+    font-size: 42px;
+    margin-top: 20px;
+}
+
+center h2 {
+    color: #22d3ee;
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+center h3 {
+    color: #c4b5fd;
+    font-size: 18px;
+}
+
+center p {
+    color: #aaaac5;
+}
+
+/* Horizontal Lines */
+hr {
+    border: none;
+    height: 1px;
+    background: #343451;
+    margin: 30px 0;
+}
+
+/* Section Headings */
+body > h2 {
+    color: #a78bfa;
+    font-size: 24px;
+    margin-top: 30px;
+    margin-bottom: 12px;
+    border-left: 4px solid #22d3ee;
+    padding-left: 12px;
+}
+
+/* Paragraphs */
+body > p {
+    color: #c5c5d8;
+    margin-bottom: 20px;
+    max-width: 850px;
+}
+
+/* Lists */
+ul {
+    background-color: #17172b;
+    border: 1px solid #30304d;
+    border-radius: 10px;
+    padding: 20px 45px;
+    margin-bottom: 25px;
+    max-width: 850px;
+}
+
+li {
+    color: #c5c5d8;
+    padding: 5px;
+}
+
+li::marker {
+    color: #22d3ee;
+}
+
+/* Hover Effect */
+li:hover {
+    color: #22d3ee;
+}
+
+/* Footer */
+center:last-child p {
+    color: #8888a8;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 5%;
+    }
+
+    center h1 {
+        font-size: 32px;
+    }
+
+    center h2 {
+        font-size: 25px;
+    }
+
+    body > h2 {
+        font-size: 21px;
+    }
+
+    ul {
+        padding-left: 35px;
+    }
+}

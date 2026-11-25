@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PricePulse India | Market Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='shre.css') }}">
+ 
+
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">P</span><span>PricePulse<small>INDIA MARKET INTELLIGENCE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-link active" data-section="overview">◫ <span>Overview</span></button>
+    <button class="nav-link" data-section="explorer">⌕ <span>Price Explorer</span></button>
+    <button class="nav-link" data-section="compare">⇄ <span>Compare</span></button>
+    <button class="nav-link" data-section="watchlist">☆ <span>Watchlist</span></button>
+    <button class="nav-link" data-section="alerts">♧ <span>Price Alerts</span></button>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Demo database connected</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">INDIA · COMMODITY TRACKER</div><h1 id="page-title">Market overview</h1></div>
+      <div class="top-actions"><span class="demo-pill">DEMO DATA</span><span class="date-label" id="today"></span></div>
+    </header>
+
+    <section id="overview" class="page-section active">
+      <div class="welcome-row"><div><h2>Know the market. Make smarter moves.</h2><p>Track commodity prices and market movement in one place.</p></div><span class="live-chip"><i></i> API CONNECTED</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>COMMODITIES TRACKED</span><strong id="stat-count">—</strong><small>Available in this demo</small></article>
+        <article class="stat-card"><span>MARKET SNAPSHOT</span><strong id="stat-market">Pune APMC</strong><small>Maharashtra</small></article>
+        <article class="stat-card"><span>DATA STATUS</span><strong class="status-text">Demo</strong><small>Sample records only</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel chart-panel"><div class="panel-head"><div><h3>Price movement</h3><p>Recent price history for selected commodity</p></div><select id="chart-commodity"></select></div><canvas id="price-chart"></canvas></article>
+        <article class="panel"><div class="panel-head"><div><h3>Market snapshot</h3><p>Latest sample prices</p></div><button class="text-button" data-go="explorer">View all →</button></div><div id="snapshot-list" class="snapshot-list"></div></article>
+      </div>
+      <div class="notice">ⓘ Demo mode: prices are generated sample data for testing. They are not live government prices.</div>
+    </section>
+
+    <section id="explorer" class="page-section">
+      <div class="section-intro"><h2>Price explorer</h2><p>Search and filter the latest commodity prices.</p></div>
+      <div class="toolbar"><input id="search-input" placeholder="Search commodity or market..."><select id="category-filter"><option value="">All categories</option></select></div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>COMMODITY</th><th>CATEGORY</th><th>MARKET</th><th>PRICE</th><th>UPDATED</th><th>SOURCE</th><th></th></tr></thead><tbody id="prices-table"></tbody></table></div></div>
+    </section>
+
+    <section id="compare" class="page-section">
+      <div class="section-intro"><h2>Compare commodities</h2><p>Select up to four commodities to compare current prices.</p></div>
+      <div class="panel"><div class="compare-controls"><select id="compare-one"></select><select id="compare-two"></select><select id="compare-three"><option value="">Optional</option></select><select id="compare-four"><option value="">Optional</option></select><button class="primary-btn" id="compare-btn">Compare prices</button></div><div id="compare-results" class="compare-results"><p class="muted">Choose commodities and press Compare prices.</p></div></div>
+    </section>
+
+    <section id="watchlist" class="page-section">
+      <div class="section-intro"><h2>Your watchlist</h2><p>Keep important commodities close at hand.</p></div>
+      <div class="panel"><div id="watchlist-list" class="watchlist-list"></div></div>
+    </section>
+
+    <section id="alerts" class="page-section">
+      <div class="section-intro"><h2>Price alerts</h2><p>Create a rule for a target commodity price.</p></div>
+      <div class="panel alert-form"><select id="alert-commodity"></select><select id="alert-condition"><option value="above">Goes above</option><option value="below">Goes below</option></select><input id="alert-target" type="number" min="1" placeholder="Target price (₹)"><button id="create-alert" class="primary-btn">Create alert</button></div>
+      <div class="panel"><h3>Saved alert rules</h3><div id="alerts-list"></div></div>
+    </section>
+
+    <footer>PricePulse India <span>· Built for commodity market exploration · Demo data</span></footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
