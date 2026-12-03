@@ -67,7 +67,7 @@ def init_db():
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("shre.html")
 
 @app.get("/api/commodities")
 def get_commodities():

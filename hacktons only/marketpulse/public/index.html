@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MarketPulse multi-market price intelligence dashboard">
+  <title>MarketPulse — Market Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/socket.io/socket.io.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">M</span><span>market<span class="brand-light">pulse</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <button class="nav-link active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="watchlist"><span>☆</span> My watchlist</button>
+        <button class="nav-link" data-view="alerts"><span>♧</span> Price alerts</button>
+      </nav>
+      <div class="side-label market-label">MARKETS</div>
+      <nav class="nav-links" id="categoryNav">
+        <button class="nav-link category-link active" data-category="all"><span>◈</span> All markets</button>
+        <button class="nav-link category-link" data-category="stocks"><span>↗</span> Stocks</button>
+        <button class="nav-link category-link" data-category="metals"><span>◇</span> Gold & silver</button>
+        <button class="nav-link category-link" data-category="vegetables"><span>♧</span> Vegetables</button>
+        <button class="nav-link category-link" data-category="groceries"><span>▤</span> Groceries</button>
+        <button class="nav-link category-link" data-category="commodities"><span>◉</span> Commodities</button>
+        <button class="nav-link category-link" data-category="products"><span>□</span> Products</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Demo feed connected</span><small>v1.0</small></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><div class="eyebrow">MARKET INTELLIGENCE / INDIA</div><h1 id="pageTitle">Market overview</h1></div><div class="top-actions"><span class="feed-status"><i></i> DEMO LIVE</span><button class="icon-btn" id="themeToggle" title="Toggle theme">☼</button><div class="avatar">G</div></div></header>
+      <section class="welcome-row"><div><p class="muted">Your markets, one clear picture.</p><p class="subtle">Monitor prices, spot movements and track what matters.</p></div><div class="updated-label">Updates every 15 seconds <span>↻</span></div></section>
+      <section class="stats-grid" id="statsGrid">
+        <article class="stat-card"><div class="stat-top"><span>Tracked assets</span><span class="stat-icon">◈</span></div><strong id="assetCount">—</strong><small>Across all categories</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Markets rising</span><span class="stat-icon positive">↗</span></div><strong id="risingCount">—</strong><small>Positive price movement</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Markets falling</span><span class="stat-icon negative">↘</span></div><strong id="fallingCount">—</strong><small>Negative price movement</small></article>
+        <article class="stat-card highlight-card"><div class="stat-top"><span>Your watchlist</span><span class="stat-icon">☆</span></div><strong id="watchCount">0</strong><small>Assets you're following</small></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">MARKET MOVEMENT</div><h2>Price performance</h2></div><select id="chartAsset" aria-label="Choose asset"></select></div><div class="chart-wrap"><canvas id="priceChart"></canvas></div><div class="chart-foot"><span><i class="legend-dot"></i> Price history</span><span id="chartSource">Illustrative historical demo data</span></div></article>
+        <article class="panel movers-panel"><div class="panel-heading"><div><div class="eyebrow">WHAT'S MOVING</div><h2>Top movers</h2></div><span class="live-pill">LIVE</span></div><div id="moversList" class="movers-list"></div></article>
+      </section>
+      <section class="panel assets-panel"><div class="panel-heading assets-heading"><div><div class="eyebrow">MARKET DIRECTORY</div><h2 id="tableTitle">All tracked assets</h2></div><div class="table-tools"><label class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search markets..." autocomplete="off"></label><select id="sortSelect" aria-label="Sort assets"><option value="name">Name A–Z</option><option value="price">Price: low to high</option><option value="change_pct">Biggest movers</option></select></div></div>
+        <div class="table-scroll"><table><thead><tr><th>ASSET</th><th>MARKET</th><th>PRICE</th><th>24H CHANGE*</th><th>SOURCE</th><th></th></tr></thead><tbody id="assetRows"><tr><td colspan="6" class="empty-state">Loading market data...</td></tr></tbody></table></div><div class="table-note">*Movement is calculated from the latest demo update in this starter build.</div></section>
+      <footer>MarketPulse <span>•</span> Educational hackathon prototype <span>•</span> Demo prices are simulated and are not financial quotes.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body></html>
