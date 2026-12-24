@@ -1,0 +1,1900 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nirgam Utara Generator</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Marathi Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           1. GLOBAL SETTINGS
+        ========================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Noto Sans Devanagari", sans-serif;
+            background: #f4f6fa;
+            color: #1e293b;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px;
+        }
+
+
+        /* ==========================================
+           2. HEADER
+        ========================================== */
+
+        header {
+            background: #183153;
+            color: white;
+            padding: 25px;
+        }
+
+        .header-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .header-badge {
+            background: #244b75;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+
+        /* ==========================================
+           3. DASHBOARD
+        ========================================== */
+
+        .dashboard-title {
+            margin: 15px 0 25px;
+        }
+
+        .dashboard-title h2 {
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .dashboard-title p {
+            color: #64748b;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .stat-blue h3 {
+            color: #2563eb;
+        }
+
+        .stat-green h3 {
+            color: #16a34a;
+        }
+
+        .stat-red h3 {
+            color: #dc2626;
+        }
+
+
+        /* ==========================================
+           4. MAIN PANELS
+        ========================================== */
+
+        .panel {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+
+        .panel h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .panel-description {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+
+        /* ==========================================
+           5. UPLOAD AREA
+        ========================================== */
+
+        .upload-area {
+            border: 2px dashed #9db1ce;
+            background: #f8fbff;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .upload-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .upload-area h4 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        input[type="file"] {
+            max-width: 100%;
+            padding: 10px;
+        }
+
+
+        /* ==========================================
+           6. BUTTONS
+        ========================================== */
+
+        .btn {
+            background: #2457a7;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #183f7b;
+        }
+
+        .btn-secondary {
+            background: #e8eef7;
+            color: #24456f;
+        }
+
+        .btn-secondary:hover {
+            background: #d8e3f3;
+        }
+
+        .btn-success {
+            background: #15803d;
+        }
+
+        .btn-success:hover {
+            background: #166534;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+
+        /* ==========================================
+           7. STATUS AND ALERTS
+        ========================================== */
+
+        .status {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 13px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .alert {
+            padding: 14px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+
+        .alert-warning {
+            background: #fff7ed;
+            color: #9a3412;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            color: #166534;
+        }
+
+        .alert-danger {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+
+        /* ==========================================
+           8. TABLES
+        ========================================== */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f1f5f9;
+            padding: 13px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+        /* ==========================================
+           9. MAPPING SECTION
+        ========================================== */
+
+        select {
+            padding: 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            width: 100%;
+            background: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* ==========================================
+           10. CERTIFICATE DESIGN
+        ========================================== */
+
+        #certificateContainer {
+            background: white;
+        }
+
+        .certificate {
+            width: 190mm;
+            min-height: 277mm;
+            padding: 15mm;
+            margin: 15px auto;
+            background: white;
+            color: black;
+            border: 2px solid #333;
+            font-family: "Noto Sans Devanagari", Arial, sans-serif;
+            page-break-after: always;
+        }
+
+        .certificate-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .certificate-header h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .certificate-header h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .certificate-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        .certificate-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .certificate-table th,
+        .certificate-table td {
+            border: 1px solid black;
+            padding: 10px;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .certificate-table th {
+            width: 45%;
+            background: #f8f8f8;
+        }
+
+        .signature-area {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 65px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .signature-area div {
+            width: 40%;
+        }
+
+        .certificate-footer {
+            text-align: center;
+            font-size: 10px;
+            margin-top: 35px;
+        }
+
+
+        /* ==========================================
+           11. FOOTER
+        ========================================== */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+
+        /* ==========================================
+           12. RESPONSIVE DESIGN
+        ========================================== */
+
+        @media(max-width: 768px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .certificate {
+                width: 100%;
+                padding: 15px;
+            }
+        }
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            header,
+            main,
+            footer {
+                display: none !important;
+            }
+
+            .certificate {
+                margin: 0;
+                border: 1px solid black;
+                page-break-after: always;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================
+         HEADER
+    ========================================== -->
+
+    <header>
+
+        <div class="header-content">
+
+            <div class="logo">
+
+                <h1>निर्गम उतारा</h1>
+
+                <p>Nirgam Utara Certificate Generator</p>
+
+            </div>
+
+            <div class="header-badge">
+                Student Management System
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- ======================================
+             DASHBOARD TITLE
+        ====================================== -->
+
+        <div class="dashboard-title">
+
+            <h2>Certificate Dashboard</h2>
+
+            <p>
+                Manage student records and generate
+                Nirgam Utara certificates automatically.
+            </p>
+
+        </div>
+
+
+        <!-- ======================================
+             STATISTICS
+        ====================================== -->
+
+        <section class="stats">
+
+            <div class="stat-card stat-blue">
+
+                <h3 id="totalStudents">0</h3>
+
+                <p>Total Students</p>
+
+            </div>
+
+            <div class="stat-card stat-green">
+
+                <h3 id="readyStudents">0</h3>
+
+                <p>Ready Certificates</p>
+
+            </div>
+
+            <div class="stat-card stat-red">
+
+                <h3 id="incompleteStudents">0</h3>
+
+                <p>Incomplete Records</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h3 id="generatedStudents">0</h3>
+
+                <p>Generated Certificates</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             EXCEL UPLOAD
+        ====================================== -->
+
+        <section class="panel">
+
+            <h3>01. Upload Student Data</h3>
+
+            <p class="panel-description">
+                Upload your Excel workbook containing
+                all student information.
+            </p>
+
+            <div class="upload-area">
+
+                <div class="upload-icon">📊</div>
+
+                <h4>Select Excel File</h4>
+
+                <p>
+                    Supported formats: XLSX, XLS and CSV
+                </p>
+
+                <input
+                    type="file"
+                    id="excelFile"
+                    accept=".xlsx,.xls,.csv"
+                >
+
+            </div>
+
+            <div id="uploadStatus" class="status">
+                Waiting for Excel file...
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             COLUMN MAPPING
+        ====================================== -->
+
+        <section class="panel hidden" id="mappingSection">
+
+            <h3>02. Excel Column Mapping</h3>
+
+            <p class="panel-description">
+
+                The system will identify Excel columns
+                automatically. Check the mapping before
+                generating certificates.
+
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Certificate Field</th>
+                            <th>Excel Column</th>
+                            <th>Requirement</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mappingTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             STUDENT VALIDATION
+        ====================================== -->
+
+        <section class="panel hidden" id="validationSection">
+
+            <h3>03. Student Data Validation</h3>
+
+            <p class="panel-description">
+
+                Check which students have complete information
+                and which students have missing information.
+
+            </p>
+
+            <div id="validationSummary"></div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Serial Number</th>
+                            <th>Student Name</th>
+                            <th>Status</th>
+                            <th>Missing Information</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="studentTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="button-group">
+
+                <button class="btn" id="generateButton">
+                    Generate Certificates
+                </button>
+
+                <button class="btn btn-secondary" id="reportButton">
+                    Download Missing Data Report
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             GENERATED RESULTS
+        ====================================== -->
+
+        <section class="panel hidden" id="resultSection">
+
+            <h3>04. Certificate Generation Results</h3>
+
+            <div id="resultMessage"></div>
+
+            <div class="button-group">
+
+                <button class="btn btn-success" id="downloadZipButton">
+                    Download All Certificates (ZIP)
+                </button>
+
+                <button class="btn btn-secondary" id="printButton">
+                    Print All Certificates
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             CERTIFICATE PREVIEW
+        ====================================== -->
+
+        <section class="panel hidden" id="previewSection">
+
+            <h3>05. Certificate Preview</h3>
+
+            <p class="panel-description">
+
+                Review the generated certificate design
+                before using it officially.
+
+            </p>
+
+            <div id="certificateContainer"></div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        Nirgam Utara Generator |
+        Student Certificate Management
+
+    </footer>
+
+
+    <!-- ==========================================
+         JAVASCRIPT STARTS HERE
+    ========================================== -->
+
+    <script>
+
+
+    /* ==========================================
+       1. APPLICATION DATA
+    ========================================== */
+
+    const application = {
+
+        headers: [],
+
+        rows: [],
+
+        students: [],
+
+        completed: [],
+
+        incomplete: [],
+
+        mapping: {},
+
+        generated: false
+
+    };
+
+
+    /* ==========================================
+       2. CERTIFICATE FIELDS
+    ========================================== */
+
+    const fields = [
+
+        {
+            key: "serial",
+            label: "अ. क्र. / Serial Number",
+            aliases: ["serial number", "serial no", "sr no", "अ. क्र."],
+            required: true
+        },
+
+        {
+            key: "name",
+            label: "विद्यार्थ्याचे पूर्ण नाव",
+            aliases: ["student name", "student full name", "name"],
+            required: true
+        },
+
+        {
+            key: "father",
+            label: "वडिलांचे / पालकांचे नाव",
+            aliases: ["father name", "guardian name"],
+            required: true
+        },
+
+        {
+            key: "mother",
+            label: "आईचे नाव",
+            aliases: ["mother name"],
+            required: true
+        },
+
+        {
+            key: "caste",
+            label: "जात",
+            aliases: ["caste"],
+            required: true
+        },
+
+        {
+            key: "subcaste",
+            label: "पोटजात",
+            aliases: ["sub caste", "sub-caste"],
+            required: true
+        },
+
+        {
+            key: "religion",
+            label: "धर्म",
+            aliases: ["religion"],
+            required: true
+        },
+
+        {
+            key: "birthDay",
+            label: "जन्म दिनांक - दिवस",
+            aliases: ["birth day", "birth date day"],
+            required: true
+        },
+
+        {
+            key: "birthMonth",
+            label: "जन्म दिनांक - महिना",
+            aliases: ["birth month", "birth date month"],
+            required: true
+        },
+
+        {
+            key: "birthYear",
+            label: "जन्म दिनांक - वर्ष",
+            aliases: ["birth year", "birth date year"],
+            required: true
+        },
+
+        {
+            key: "birthPlace",
+            label: "जन्मस्थळ",
+            aliases: ["birth place", "place of birth"],
+            required: true
+        },
+
+        {
+            key: "previousSchool",
+            label: "मागील शाळेचे नाव",
+            aliases: ["previous school", "previous school name"],
+            required: true
+        },
+
+        {
+            key: "previousClass",
+            label: "मागील इयत्ता",
+            aliases: ["previous class"],
+            required: true
+        },
+
+        {
+            key: "admissionDate",
+            label: "प्रवेश दिनांक",
+            aliases: ["admission date"],
+            required: true
+        },
+
+        {
+            key: "classAdmitted",
+            label: "प्रवेश घेतलेली इयत्ता",
+            aliases: ["class admitted", "class admitted to"],
+            required: true
+        },
+
+        {
+            key: "progress",
+            label: "अभ्यासातील प्रगती",
+            aliases: ["academic progress", "progress"],
+            required: true
+        },
+
+        {
+            key: "conduct",
+            label: "वर्तन",
+            aliases: ["conduct"],
+            required: true
+        },
+
+        {
+            key: "leavingDate",
+            label: "शाळा सोडल्याचा दिनांक",
+            aliases: ["date of leaving", "leaving date"],
+            required: true
+        },
+
+        {
+            key: "reason",
+            label: "शाळा सोडण्याचे कारण",
+            aliases: ["reason for leaving", "leaving reason"],
+            required: true
+        },
+
+        {
+            key: "remarks",
+            label: "शेरा",
+            aliases: ["remarks"],
+            required: false
+        },
+
+        {
+            key: "certificateNo",
+            label: "निर्गम प्रमाणपत्र क्रमांक",
+            aliases: ["certificate number", "nirgam certificate number"],
+            required: true
+        }
+
+    ];
+
+
+    /* ==========================================
+       3. HELPER FUNCTIONS
+    ========================================== */
+
+    function getElement(id) {
+
+        return document.getElementById(id);
+
+    }
+
+
+    function normalizeText(text) {
+
+        return String(text || "")
+            .toLowerCase()
+            .replace(/\([^)]*\)/g, "")
+            .replace(/[–—]/g, "-")
+            .replace(/[^\p{L}\p{N}]+/gu, " ")
+            .trim();
+
+    }
+
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(
+            /[&<>"']/g,
+            character => ({
+
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+
+            })[character]
+        );
+
+    }
+
+
+    function showStatus(message) {
+
+        getElement("uploadStatus").textContent = message;
+
+    }
+
+
+    function formatValue(value) {
+
+        if (value === undefined || value === null) {
+
+            return "";
+
+        }
+
+        return String(value).trim();
+
+    }
+
+
+    /* ==========================================
+       4. EXCEL FILE UPLOAD
+    ========================================== */
+
+    getElement("excelFile").addEventListener(
+        "change",
+        async function(event) {
+
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            try {
+
+                showStatus("Reading Excel file...");
+
+                const data = await file.arrayBuffer();
+
+                const workbook = XLSX.read(data, {
+                    type: "array",
+                    cellDates: true
+                });
+
+                const sheetName =
+                    workbook.SheetNames.find(
+                        name => normalizeText(name) === "student data"
+                    ) || workbook.SheetNames[0];
+
+                const worksheet = workbook.Sheets[sheetName];
+
+                const excelData = XLSX.utils.sheet_to_json(
+                    worksheet,
+                    {
+                        header: 1,
+                        defval: "",
+                        raw: false
+                    }
+                );
+
+                processExcelData(excelData);
+
+                showStatus(
+                    "Excel uploaded successfully. Please review the columns."
+                );
+
+            } catch(error) {
+
+                showStatus(
+                    "Unable to read Excel file: " + error.message
+                );
+
+            }
+
+        }
+    );
+
+
+    /* ==========================================
+       5. FIND EXCEL HEADER ROW
+    ========================================== */
+
+    function processExcelData(data) {
+
+        let headerIndex = data.findIndex(row =>
+
+            row.some(column =>
+
+                fields.some(field =>
+
+                    field.aliases.some(alias =>
+
+                        normalizeText(column).includes(
+                            normalizeText(alias)
+                        )
+
+                    )
+
+                )
+
+            )
+
+        );
+
+        if (headerIndex === -1) {
+
+            headerIndex = 0;
+
+        }
+
+        application.headers = data[headerIndex].map(
+            (heading, index) => String(heading || `Column ${index + 1}`)
+        );
+
+        application.rows = data.slice(headerIndex + 1).filter(
+            row => row.some(value => String(value).trim() !== "")
+        );
+
+        application.mapping = {};
+
+        detectColumns();
+
+        displayMapping();
+
+        buildStudentRecords();
+
+        getElement("mappingSection").classList.remove("hidden");
+
+        getElement("validationSection").classList.remove("hidden");
+
+    }
+
+
+    /* ==========================================
+       6. AUTOMATIC COLUMN DETECTION
+    ========================================== */
+
+    function detectColumns() {
+
+        fields.forEach(field => {
+
+            const columnIndex = application.headers.findIndex(
+                heading =>
+
+                    field.aliases.some(alias =>
+
+                        normalizeText(heading).includes(
+                            normalizeText(alias)
+                        )
+
+                    )
+
+            );
+
+            application.mapping[field.key] =
+                columnIndex >= 0 ? columnIndex : "";
+
+        });
+
+    }
+
+
+    /* ==========================================
+       7. DISPLAY COLUMN MAPPING
+    ========================================== */
+
+    function displayMapping() {
+
+        const table = getElement("mappingTable");
+
+        table.innerHTML = "";
+
+        fields.forEach(field => {
+
+            const row = document.createElement("tr");
+
+            const options = application.headers.map(
+                (heading, index) => `
+
+                    <option
+                        value="${index}"
+                        ${application.mapping[field.key] === index ? "selected" : ""}
+                    >
+                        ${escapeHTML(heading)}
+                    </option>
+
+                `
+            ).join("");
+
+            row.innerHTML = `
+
+                <td>${field.label}</td>
+
+                <td>
+
+                    <select data-field="${field.key}">
+
+                        <option value="">Not mapped</option>
+
+                        ${options}
+
+                    </select>
+
+                </td>
+
+                <td>
+
+                    ${field.required ? "Required" : "Optional"}
+
+                </td>
+
+            `;
+
+            table.appendChild(row);
+
+        });
+
+        document.querySelectorAll("[data-field]").forEach(select => {
+
+            select.addEventListener("change", function() {
+
+                const key = this.dataset.field;
+
+                application.mapping[key] =
+                    this.value === "" ? "" : Number(this.value);
+
+                buildStudentRecords();
+
+            });
+
+        });
+
+    }
+
+
+    /* ==========================================
+       8. CREATE STUDENT RECORDS
+    ========================================== */
+
+    function buildStudentRecords() {
+
+        application.students = [];
+
+        application.rows.forEach((row, index) => {
+
+            const student = {
+
+                excelRow: index + 1
+
+            };
+
+            fields.forEach(field => {
+
+                const column = application.mapping[field.key];
+
+                student[field.key] =
+                    column === "" ? "" : formatValue(row[column]);
+
+            });
+
+            application.students.push(student);
+
+        });
+
+        validateStudents();
+
+    }
+
+
+    /* ==========================================
+       9. VALIDATE STUDENT INFORMATION
+    ========================================== */
+
+    function validateStudents() {
+
+        application.completed = [];
+
+        application.incomplete = [];
+
+        application.students.forEach(student => {
+
+            const missingFields = [];
+
+            fields.forEach(field => {
+
+                if (
+                    field.required &&
+                    !student[field.key]
+                ) {
+
+                    missingFields.push(field.label);
+
+                }
+
+            });
+
+            if (missingFields.length > 0) {
+
+                application.incomplete.push({
+
+                    serial: student.serial || `Excel row ${student.excelRow}`,
+
+                    name: student.name || "Name unavailable",
+
+                    missing: missingFields,
+
+                    reason: "Required information missing"
+
+                });
+
+            } else {
+
+                application.completed.push(student);
+
+            }
+
+        });
+
+        updateDashboard();
+
+        displayStudentTable();
+
+    }
+
+
+    /* ==========================================
+       10. UPDATE DASHBOARD STATISTICS
+    ========================================== */
+
+    function updateDashboard() {
+
+        getElement("totalStudents").textContent =
+            application.students.length;
+
+        getElement("readyStudents").textContent =
+            application.completed.length;
+
+        getElement("incompleteStudents").textContent =
+            application.incomplete.length;
+
+        getElement("generatedStudents").textContent =
+            application.generated
+                ? application.completed.length
+                : 0;
+
+    }
+
+
+    /* ==========================================
+       11. DISPLAY STUDENT VALIDATION TABLE
+    ========================================== */
+
+    function displayStudentTable() {
+
+        const table = getElement("studentTable");
+
+        table.innerHTML = "";
+
+        application.students.forEach(student => {
+
+            const incomplete = application.incomplete.find(
+                record =>
+                    record.serial === (
+                        student.serial || `Excel row ${student.excelRow}`
+                    )
+            );
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+
+                <td>
+                    ${escapeHTML(student.serial || `Row ${student.excelRow}`)}
+                </td>
+
+                <td>
+                    ${escapeHTML(student.name || "Unavailable")}
+                </td>
+
+                <td>
+
+                    ${
+                        incomplete
+
+                        ? '<span class="badge badge-danger">Incomplete</span>'
+
+                        : '<span class="badge badge-success">Ready</span>'
+
+                    }
+
+                </td>
+
+                <td>
+
+                    ${
+                        incomplete
+                        ? escapeHTML(incomplete.missing.join(", "))
+                        : "All required details available"
+                    }
+
+                </td>
+
+            `;
+
+            table.appendChild(row);
+
+        });
+
+        getElement("validationSummary").innerHTML = `
+
+            <div class="alert alert-success">
+
+                ${application.completed.length}
+                students are ready for certificate generation.
+
+            </div>
+
+            <div class="alert alert-warning">
+
+                ${application.incomplete.length}
+                students have missing information.
+
+                Their serial numbers will be included in the report.
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* ==========================================
+       12. CREATE CERTIFICATE HTML
+    ========================================== */
+
+    function createCertificate(student) {
+
+        const certificateFields = [
+
+            ["विद्यार्थ्याचे पूर्ण नाव", "name"],
+
+            ["वडिलांचे / पालकांचे नाव", "father"],
+
+            ["आईचे नाव", "mother"],
+
+            ["जात", "caste"],
+
+            ["पोटजात", "subcaste"],
+
+            ["धर्म", "religion"],
+
+            ["जन्म दिनांक - दिवस", "birthDay"],
+
+            ["जन्म दिनांक - महिना", "birthMonth"],
+
+            ["जन्म दिनांक - वर्ष", "birthYear"],
+
+            ["जन्मस्थळ", "birthPlace"],
+
+            ["मागील शाळेचे नाव", "previousSchool"],
+
+            ["मागील इयत्ता", "previousClass"],
+
+            ["प्रवेश दिनांक", "admissionDate"],
+
+            ["प्रवेश घेतलेली इयत्ता", "classAdmitted"],
+
+            ["अभ्यासातील प्रगती", "progress"],
+
+            ["वर्तन", "conduct"],
+
+            ["शाळा सोडल्याचा दिनांक", "leavingDate"],
+
+            ["शाळा सोडण्याचे कारण", "reason"],
+
+            ["शेरा", "remarks"]
+
+        ];
+
+        const rows = certificateFields.map(([label, key]) => `
+
+            <tr>
+
+                <th>${label}</th>
+
+                <td>${escapeHTML(student[key] || "—")}</td>
+
+            </tr>
+
+        `).join("");
+
+        return `
+
+            <div class="certificate">
+
+                <div class="certificate-header">
+
+                    <h2>विद्यार्थी शाळा निर्गम प्रमाणपत्र</h2>
+
+                    <h3>निर्गम उतारा</h3>
+
+                </div>
+
+                <div class="certificate-meta">
+
+                    <span>
+                        अ. क्र.:
+                        ${escapeHTML(student.serial)}
+                    </span>
+
+                    <span>
+                        प्रमाणपत्र क्रमांक:
+                        ${escapeHTML(student.certificateNo)}
+                    </span>
+
+                </div>
+
+                <table class="certificate-table">
+
+                    <tbody>
+
+                        ${rows}
+
+                    </tbody>
+
+                </table>
+
+                <div class="signature-area">
+
+                    <div>
+
+                        वर्गशिक्षकाची सही
+
+                        <br><br>
+
+                        ___________________
+
+                    </div>
+
+                    <div>
+
+                        मुख्याध्यापकाची सही व शिक्का
+
+                        <br><br>
+
+                        ___________________
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* ==========================================
+       13. GENERATE CERTIFICATES
+    ========================================== */
+
+    getElement("generateButton").addEventListener(
+        "click",
+        function() {
+
+            if (application.students.length === 0) {
+
+                alert("Please upload student data first.");
+
+                return;
+
+            }
+
+            if (application.completed.length === 0) {
+
+                alert("No complete student records are available.");
+
+                return;
+
+            }
+
+            const container =
+                getElement("certificateContainer");
+
+            container.innerHTML = "";
+
+            application.completed.forEach(student => {
+
+                container.insertAdjacentHTML(
+                    "beforeend",
+                    createCertificate(student)
+                );
+
+            });
+
+            application.generated = true;
+
+            updateDashboard();
+
+            getElement("resultSection").classList.remove("hidden");
+
+            getElement("previewSection").classList.remove("hidden");
+
+            getElement("resultMessage").innerHTML = `
+
+                <div class="alert alert-success">
+
+                    Successfully generated
+                    ${application.completed.length}
+                    certificates.
+
+                </div>
+
+                <div class="alert alert-warning">
+
+                    ${application.incomplete.length}
+                    records were skipped.
+
+                    Their serial numbers are available in the
+                    incomplete records report.
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    /* ==========================================
+       14. DOWNLOAD INCOMPLETE RECORD REPORT
+    ========================================== */
+
+    getElement("reportButton").addEventListener(
+        "click",
+        function() {
+
+            const report = [
+
+                ["Serial Number", "Student Name", "Missing Information"]
+
+            ];
+
+            application.incomplete.forEach(student => {
+
+                report.push([
+
+                    student.serial,
+
+                    student.name,
+
+                    student.missing.join("; ")
+
+                ]);
+
+            });
+
+            const worksheet = XLSX.utils.aoa_to_sheet(report);
+
+            const workbook = XLSX.utils.book_new();
+
+            XLSX.utils.book_append_sheet(
+                workbook,
+                worksheet,
+                "Incomplete Records"
+            );
+
+            XLSX.writeFile(
+                workbook,
+                "Incomplete_Students_Report.xlsx"
+            );
+
+        }
+    );
+
+
+    /* ==========================================
+       15. DOWNLOAD ALL CERTIFICATES AS ZIP
+    ========================================== */
+
+    getElement("downloadZipButton").addEventListener(
+        "click",
+        async function() {
+
+            if (!application.generated) {
+
+                alert("Generate certificates first.");
+
+                return;
+
+            }
+
+            const button = this;
+
+            button.disabled = true;
+
+            button.textContent = "Creating PDF files...";
+
+            try {
+
+                const zip = new JSZip();
+
+                for (
+                    let index = 0;
+                    index < application.completed.length;
+                    index++
+                ) {
+
+                    const student = application.completed[index];
+
+                    const temporary = document.createElement("div");
+
+                    temporary.style.position = "fixed";
+
+                    temporary.style.left = "-10000px";
+
+                    temporary.style.top = "0";
+
+                    temporary.innerHTML =
+                        createCertificate(student);
+
+                    document.body.appendChild(temporary);
+
+                    const safeSerial = String(
+                        student.serial || index + 1
+                    ).replace(/[^\w-]/g, "_");
+
+                    const safeName = String(
+                        student.name || "student"
+                    ).replace(/[^\w-]/g, "_");
+
+                    const pdf = await html2pdf()
+
+                        .set({
+
+                            margin: 5,
+
+                            image: {
+
+                                type: "jpeg",
+
+                                quality: 0.98
+
+                            },
+
+                            html2canvas: {
+
+                                scale: 2,
+
+                                useCORS: true
+
+                            },
+
+                            jsPDF: {
+
+                                unit: "mm",
+
+                                format: "a4",
+
+                                orientation: "portrait"
+
+                            }
+
+                        })
+
+                        .from(temporary.firstElementChild)
+
+                        .outputPdf("blob");
+
+                    zip.file(
+                        `Certificates/${safeSerial}_${safeName}.pdf`,
+                        pdf
+                    );
+
+                    document.body.removeChild(temporary);
+
+                }
+
+
+                /* Add incomplete student report */
+
+                const report = [
+
+                    ["Serial Number", "Student Name", "Missing Information"]
+
+                ];
+
+                application.incomplete.forEach(student => {
+
+                    report.push([
+
+                        student.serial,
+
+                        student.name,
+
+                        student.missing.join("; ")
+
+                    ]);
+
+                });
+
+                const worksheet = XLSX.utils.aoa_to_sheet(report);
+
+                const workbook = XLSX.utils.book_new();
+
+                XLSX.utils.book_append_sheet(
+                    workbook,
+                    worksheet,
+                    "Incomplete Students"
+                );
+
+                const excelBuffer = XLSX.write(
+                    workbook,
+                    {
+                        bookType: "xlsx",
+                        type: "array"
+                    }
+                );
+
+                zip.file(
+                    "Incomplete_Students_Report.xlsx",
+                    excelBuffer
+                );
+
+
+                /* Create final ZIP */
+
+                const zipFile = await zip.generateAsync({
+
+                    type: "blob"
+
+                });
+
+                const link = document.createElement("a");
+
+                link.href = URL.createObjectURL(zipFile);
+
+                link.download = "Nirgam_Utara_Certificates.zip";
+
+                link.click();
+
+                URL.revokeObjectURL(link.href);
+
+            }
+
+            catch(error) {
+
+                alert(
+                    "Certificate download failed: " + error.message
+                );
+
+            }
+
+            finally {
+
+                button.disabled = false;
+
+                button.textContent =
+                    "Download All Certificates (ZIP)";
+
+            }
+
+        }
+    );
+
+
+    /* ==========================================
+       16. PRINT ALL CERTIFICATES
+    ========================================== */
+
+    getElement("printButton").addEventListener(
+        "click",
+        function() {
+
+            if (!application.generated) {
+
+                alert("Generate certificates first.");
+
+                return;
+
+            }
+
+            window.print();
+
+        }
+    );
+
+
+    /* ==========================================
+       17. INITIALIZE APPLICATION
+    ========================================== */
+
+    function initializeApplication() {
+
+        updateDashboard();
+
+        console.log(
+            "Nirgam Utara Generator initialized successfully."
+        );
+
+    }
+
+    initializeApplication();
+
+
+    </script>
+
+</body>
+
+</html>

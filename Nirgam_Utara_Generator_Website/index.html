@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nirgam Utara Generator</title>
+<style>
+:root{--navy:#183153;--blue:#2457a7;--bg:#f4f6fa;--line:#dbe2ec;--muted:#637083}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,-apple-system,"Noto Sans Devanagari","Nirmala UI",sans-serif;color:#172334}
+header{background:var(--navy);color:white;padding:22px max(20px,calc((100% - 1120px)/2))}header h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:#d9e5f4}
+main{max-width:1120px;margin:24px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #1b35540b}
+h2{font-size:18px;margin:0 0 12px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.drop{border:2px dashed #9db1ce;border-radius:12px;padding:24px;text-align:center;background:#f8fbff;flex:1;min-width:250px}
+button,.filebtn{border:0;background:var(--blue);color:white;border-radius:9px;padding:11px 16px;font-weight:650;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#e9eff8;color:#1d3e6b}.danger{background:#fff0ef;color:#9e2922}
+input[type=file]{max-width:100%}input[type=text]{padding:9px;border:1px solid var(--line);border-radius:8px;width:100%}
+.small{font-size:13px;color:var(--muted)}.status{padding:10px 12px;border-radius:9px;background:#eef4fc;color:#24456f;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#f3f6fb;position:sticky;top:0}
+.tablewrap{overflow:auto;max-height:380px}.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:700}.ok{background:#e4f7eb;color:#176638}.bad{background:#fff0e8;color:#9b4318}
+#results{display:none}.certificate{background:white;color:#111;border:1px solid #999;padding:28px;max-width:820px;margin:18px auto;font-family:"Noto Sans Devanagari","Nirmala UI",Arial,sans-serif}
+.certificate h2{text-align:center;font-size:23px;margin:0}.certificate h3{text-align:center;font-size:18px;margin:3px 0 18px}.certmeta{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #555;padding-bottom:10px;margin-bottom:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #555;border-left:1px solid #555}.field{border-right:1px solid #555;border-bottom:1px solid #555;padding:8px;min-height:54px}.field b{display:block;font-size:12px;color:#444}.field span{display:block;margin-top:4px;overflow-wrap:anywhere}.signs{display:flex;justify-content:space-between;margin-top:45px}.notice{border-left:4px solid #e0a43b;padding:10px 12px;background:#fff9eb;color:#654b16}
+@media print{body{background:white}.no-print,header,main>.panel{display:none!important}#printArea{display:block!important}.certificate{page-break-after:always;border:1px solid #777;margin:0 auto;width:100%;max-width:none;min-height:95vh}.certificate:last-child{page-break-after:auto}}
+</style></head>
+<body>
+<header><h1>निर्गम उतारा · Nirgam Utara Generator</h1><p>Upload one Excel workbook, validate every student row, and generate certificates in bulk.</p></header>
+<main>
+<section class="panel">
+<h2>1. Upload student Excel</h2>
+<div class="row"><div class="drop"><strong>Choose your .xlsx / .xls file</strong><p class="small">Use the “Student Data” sheet from the sample workbook, or a sheet with similar headings.</p><input id="file" type="file" accept=".xlsx,.xls,.csv"></div><div style="min-width:220px"><p class="small">The app reads the first worksheet by default. It detects common English/Marathi header names and lets you inspect the rows.</p><button class="secondary" id="sampleBtn">Load sample workbook</button></div></div>
+<div id="status" class="status">Waiting for an Excel file.</div>
+</section>
+<section class="panel" id="mappingPanel" hidden>
+<h2>2. Review detected columns</h2><p class="small">Detected fields are matched automatically. If a column is not detected, use the dropdown to map it. Unmapped or blank required values are reported by serial number; other students continue.</p>
+<div id="mapping" class="tablewrap"></div>
+</section>
+<section class="panel" id="previewPanel" hidden>
+<h2>3. Student data & validation</h2><div id="summary" class="row"></div><div id="rows" class="tablewrap" style="margin-top:12px"></div>
+<div class="row" style="margin-top:16px"><button id="generate">Generate certificates</button><button class="secondary" id="downloadReport">Download incomplete-record report</button></div>
+<p class="small">Rows with missing required details are skipped and listed in the report. They do not stop certificates for complete rows.</p>
+</section>
+<section class="panel" id="results">
+<h2>4. Results</h2><div id="resultSummary"></div><div class="row" style="margin:12px 0"><button id="printAll">Print / Save all completed certificates as PDF</button><button class="secondary" id="downloadZip">Download certificates + report (ZIP)</button></div>
+<p class="small">Print / Save opens your browser's print dialog. Choose “Save as PDF”. ZIP includes an HTML file for each completed certificate and the incomplete-record CSV. Individual PDF export is included through the print workflow; browser-based ZIP PDFs require a compatible PDF rendering service.</p>
+</section>
+</main>
+<div id="printArea"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+const FIELDS=[
+ {key:'serial',label:'अ. क्र. / Serial number',aliases:['serial number','serial no','अ. क्र.','अनु क्रमांक','sr no','sr. no'],required:true},
+ {key:'name',label:'विद्यार्थ्याचे पूर्ण नाव / Student name',aliases:['student full name','student name','विद्यार्थ्याचे पूर्ण नाव','विद्यार्थ्याचे नाव','name'],required:true},
+ {key:'father',label:'वडिलांचे / पालकांचे नाव',aliases:['father / guardian name','father name','guardian name','वडिलांचे नाव','पालकांचे नाव'],required:true},
+ {key:'mother',label:'आईचे नाव / Mother name',aliases:["mother's name",'mother name','आईचे नाव'],required:false},
+ {key:'caste',label:'जात / Caste',aliases:['caste','जात'],required:false},
+ {key:'subcaste',label:'पोटजात / Sub-caste',aliases:['sub-caste','sub caste','पोटजात'],required:false},
+ {key:'religion',label:'धर्म / Religion',aliases:['religion','धर्म'],required:false},
+ {key:'birthDay',label:'जन्म दिनांक – दिवस',aliases:['birth date - day','birth day','जन्म दिनांक – दिवस'],required:false},
+ {key:'birthMonth',label:'जन्म दिनांक – महिना',aliases:['birth date - month','birth month','जन्म दिनांक – महिना'],required:false},
+ {key:'birthYear',label:'जन्म दिनांक – वर्ष',aliases:['birth date - year','birth year','जन्म दिनांक – वर्ष'],required:false},
+ {key:'birthPlace',label:'जन्मस्थळ / Place of birth',aliases:['place of birth','birth place','जन्मस्थळ'],required:false},
+ {key:'previousSchool',label:'मागील शाळेचे नाव',aliases:['previous school name','previous school','मागील शाळेचे नाव'],required:false},
+ {key:'previousClass',label:'मागील इयत्ता',aliases:['previous class','मागील इयत्ता'],required:false},
+ {key:'admissionDate',label:'प्रवेश दिनांक / Admission date',aliases:['admission date','प्रवेश दिनांक'],required:false},
+ {key:'classAdmitted',label:'प्रवेश घेतलेली इयत्ता',aliases:['class admitted to','class admitted','प्रवेश घेतलेली इयत्ता'],required:false},
+ {key:'progress',label:'अभ्यासातील प्रगती',aliases:['academic progress','progress','अभ्यासातील प्रगती'],required:false},
+ {key:'conduct',label:'वर्तन / Conduct',aliases:['conduct','वर्तन'],required:false},
+ {key:'leavingDate',label:'शाळा सोडल्याचा दिनांक',aliases:['date of leaving','leaving date','शाळा सोडल्याचा दिनांक'],required:false},
+ {key:'reason',label:'शाळा सोडण्याचे कारण',aliases:['reason for leaving','leaving reason','शाळा सोडण्याचे कारण'],required:false},
+ {key:'remarks',label:'शेरा / Remarks',aliases:['remarks','शेरा'],required:false},
+ {key:'certificateNo',label:'निर्गम प्रमाणपत्र क्रमांक',aliases:['nirgam certificate number','certificate number','निर्गम प्रमाणपत्र क्रमांक'],required:false}
+];
+let rawRows=[],headers=[],records=[],badRows=[],completed=[],mapping={};
+const $=id=>document.getElementById(id);
+function norm(x){return String(x??'').toLowerCase().replace(/\([^)]*\)/g,'').replace(/[–—]/g,'-').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function val(v){if(v instanceof Date)return v.toLocaleDateString('en-GB'); if(typeof v==='number' && v>20000 && v<80000){let d=XLSX.SSF.parse_date_code(v);return `${String(d.d).padStart(2,'0')}-${String(d.m).padStart(2,'0')}-${d.y}`}return v===undefined||v===null?'':String(v).trim()}
+function parseWorkbook(wb){const ws=wb.Sheets[wb.SheetNames.find(n=>norm(n)==='student data')||wb.SheetNames[0]];const grid=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});let hi=grid.findIndex(r=>r.some(c=>FIELDS.some(f=>f.aliases.some(a=>norm(c).includes(norm(a))))));if(hi<0)hi=0;headers=grid[hi].map((h,i)=>String(h||`Column ${i+1}`));rawRows=grid.slice(hi+1).filter(r=>r.some(c=>String(c).trim()));mapping={};FIELDS.forEach(f=>{let i=headers.findIndex(h=>f.aliases.some(a=>norm(h).includes(norm(a))||norm(a).includes(norm(h))));mapping[f.key]=i>=0?String(i):''});$('mappingPanel').hidden=false;$('previewPanel').hidden=false;renderMapping();buildRecords();$('status').textContent=`Loaded ${rawRows.length} data rows from “${ws ? (wb.SheetNames.find(n=>norm(n)==='student data')||wb.SheetNames[0]) : ''}”. Check mappings and missing values below.`}
+function renderMapping(){ $('mapping').innerHTML='<table><thead><tr><th>Certificate field</th><th>Excel column</th><th>Required?</th></tr></thead><tbody>'+FIELDS.map(f=>`<tr><td>${f.label}</td><td><select data-key="${f.key}"><option value="">— Not mapped —</option>${headers.map((h,i)=>`<option value="${i}" ${mapping[f.key]===String(i)?'selected':''}>${esc(h)}</option>`).join('')}</select></td><td>${f.required?'<span class="pill bad">Required</span>':'Optional'}</td></tr>`).join('')+'</tbody></table>';document.querySelectorAll('[data-key]').forEach(s=>s.onchange=()=>{mapping[s.dataset.key]=s.value;buildRecords()})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildRecords(){records=rawRows.map((r,i)=>{let o={_row:i+1};FIELDS.forEach(f=>o[f.key]=mapping[f.key]===''?'':val(r[Number(mapping[f.key])]));return o});badRows=[];records.forEach(o=>{let missing=FIELDS.filter(f=>f.required&&!o[f.key]).map(f=>f.label);if(!o.serial)missing.unshift('Serial number (fallback row '+o._row+')');if(missing.length)badRows.push({serial:o.serial||`Excel row ${o._row}`,missing,reason:'Missing required field(s)'})});renderRows()}
+function renderRows(){let good=records.length-badRows.length;$('summary').innerHTML=`<span class="pill ok">${good} ready</span><span class="pill bad">${badRows.length} incomplete</span><span class="small">${records.length} total rows</span>`;$('rows').innerHTML='<table><thead><tr><th>Serial</th><th>Student</th><th>Father / guardian</th><th>Status</th><th>Missing</th></tr></thead><tbody>'+records.map(o=>{let b=badRows.find(x=>x.serial===(o.serial||`Excel row ${o._row}`));return `<tr><td>${esc(o.serial||`Row ${o._row}`)}</td><td>${esc(o.name)}</td><td>${esc(o.father)}</td><td>${b?'<span class="pill bad">Skipped</span>':'<span class="pill ok">Ready</span>'}</td><td>${b?esc(b.missing.join(', ')):'—'}</td></tr>`}).join('')+'</tbody></table>'}
+function certificate(o){let labels={serial:'अनुक्रमांक / Serial number',certificateNo:'निर्गम प्रमाणपत्र क्रमांक',name:'विद्यार्थ्याचे पूर्ण नाव',father:'वडिलांचे / पालकांचे नाव',mother:'आईचे नाव',caste:'जात',subcaste:'पोटजात',religion:'धर्म',birthDay:'जन्म दिनांक – दिवस',birthMonth:'जन्म दिनांक – महिना',birthYear:'जन्म दिनांक – वर्ष',birthPlace:'जन्मस्थळ',previousSchool:'मागील शाळेचे नाव',previousClass:'मागील इयत्ता',admissionDate:'प्रवेश दिनांक',classAdmitted:'प्रवेश घेतलेली इयत्ता',progress:'अभ्यासातील प्रगती',conduct:'वर्तन',leavingDate:'शाळा सोडल्याचा दिनांक',reason:'शाळा सोडण्याचे कारण',remarks:'शेरा'};let order=['serial','certificateNo','name','father','mother','caste','subcaste','religion','birthDay','birthMonth','birthYear','birthPlace','previousSchool','previousClass','admissionDate','classAdmitted','progress','conduct','leavingDate','reason','remarks'];return `<article class="certificate"><div class="certmeta"><span>शाळेचे नाव: ____________________</span><span>दिनांक: ______________</span></div><h2>विद्यार्थी शाळा निर्गम प्रमाणपत्र</h2><h3>STUDENT SCHOOL LEAVING CERTIFICATE · निर्गम उतारा</h3><div class="fields">${order.map(k=>`<div class="field"><b>${labels[k]}</b><span>${esc(o[k]||'—')}</span></div>`).join('')}</div><div class="signs"><span>वर्गशिक्षकाची सही<br>________________</span><span>मुख्याध्यापकाची सही व शिक्का<br>________________</span></div><p style="font-size:11px;text-align:center;margin-top:20px">Generated from uploaded student data. Verify details and apply authorized signature and school seal before official use.</p></article>`}
+function generate(){completed=records.filter(o=>!badRows.some(b=>b.serial===(o.serial||`Excel row ${o._row}`)));$('printArea').innerHTML=completed.map(certificate).join('');$('results').style.display='block';$('resultSummary').innerHTML=`<p><b>${completed.length}</b> certificate(s) ready. <b>${badRows.length}</b> record(s) skipped and listed in the incomplete report. Generation continued for all valid records.</p>`;$('results').scrollIntoView({behavior:'smooth'})}
+function csvReport(){let lines=[['Serial / Excel row','Missing fields','Status'],...badRows.map(b=>[b.serial,b.missing.join('; '),b.reason])];return '\ufeff'+lines.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});parseWorkbook(wb)}catch(err){$('status').textContent='Could not read this workbook: '+err.message}};
+$('sampleBtn').onclick=async()=>{try{let r=await fetch('Nirgam_Utara_Sample_Student_Data.xlsx');if(!r.ok)throw Error('Sample workbook is not beside this HTML file. Upload your Excel file instead.');let wb=XLSX.read(await r.arrayBuffer(),{type:'array',cellDates:true});parseWorkbook(wb)}catch(e){$('status').textContent=e.message}};
+$('generate').onclick=generate;
+$('downloadReport').onclick=()=>download('incomplete_records.csv',new Blob([csvReport()],{type:'text/csv;charset=utf-8'}));
+$('printAll').onclick=()=>window.print();
+$('downloadZip').onclick=async()=>{if(!window.JSZip){alert('ZIP library did not load. Check internet and refresh.');return}let zip=new JSZip();completed.forEach((o,i)=>zip.file(`certificates/${String(o.serial||i+1).replace(/[^\w-]/g,'_')}_${String(o.name||'student').replace(/[^\w-]/g,'_')}.html`,'<!doctype html><meta charset="utf-8"><style>body{font-family:"Noto Sans Devanagari","Nirmala UI",Arial}.certificate{padding:28px;border:1px solid #777}.fields{display:grid;grid-template-columns:1fr 1fr}.field{border:1px solid #777;padding:8px}.field b{display:block;font-size:12px}.signs{display:flex;justify-content:space-between;margin-top:40px}</style>'+certificate(o)));zip.file('incomplete_records.csv',csvReport());zip.file('README.txt',`Completed certificates are in certificates/ as printable HTML files. Open each file in a browser and choose Print > Save as PDF. Incomplete rows were skipped, not allowed to stop other certificates. Review all fields and obtain authorized signature/seal before official use.`);let blob=await zip.generateAsync({type:'blob'});download('Nirgam_Utara_Output.zip',blob)};
+</script></body></html>
